@@ -27,9 +27,12 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+        env:
+          GIGET_AUTH: ${{ secrets.HALO_UI_TOKEN }}
       - run: pnpm test
       - run: pnpm generate
         env:
+          GIGET_AUTH: ${{ secrets.HALO_UI_TOKEN }}
           NITRO_PRESET: github_pages # adds .nojekyll so Pages serves the _nuxt/ folder
           NUXT_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # contact form and WhatsApp links: repository variables (public anyway, they ship in the page)
