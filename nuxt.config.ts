@@ -1,8 +1,8 @@
 export default defineNuxtConfig({
+  extends: [['github:BrunoPolaski/halo-ui#v0.1.0', { auth: process.env.GIGET_AUTH }]],
   compatibilityDate: '2026-09-01',
   devtools: { enabled: true },
-  modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/icon'],
-  css: ['~/assets/css/tokens.css', '~/assets/css/base.css'],
+  modules: ['@nuxt/eslint'],
   app: {
     head: {
       title: 'Halo UI',
@@ -10,14 +10,6 @@ export default defineNuxtConfig({
       meta: [{ name: 'description', content: 'Halo, a monochrome design system for Nuxt.' }],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     },
-  },
-  fonts: {
-    // width axis powers the wide (125%) headings
-    google: { experimental: { variableAxis: { Archivo: { wdth: [['62', '125']] } } } },
-    families: [{ name: 'Archivo', provider: 'google', weights: ['300 900'], styles: ['normal'] }],
-  },
-  icon: {
-    serverBundle: { collections: ['lucide'] },
   },
   // Static build for GitHub Pages: the portfolio at /, the Halo docs under /halo (crawled from there).
   nitro: { prerender: { routes: ['/', '/halo'] } },
