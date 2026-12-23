@@ -1,5 +1,5 @@
 export default defineNuxtConfig({
-  extends: [['github:BrunoPolaski/halo-ui#v0.1.0', { auth: process.env.GIGET_AUTH }]],
+  extends: [['github:BrunoPolaski/halo-ui#v0.2.0', { auth: process.env.GIGET_AUTH }]],
   compatibilityDate: '2026-09-01',
   devtools: { enabled: true },
   modules: ['@nuxt/eslint'],
